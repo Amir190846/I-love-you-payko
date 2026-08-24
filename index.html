@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Warning</title>
+    <!-- استخدام Tailwind CSS للتصميم -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-black text-green-500 font-mono flex items-center justify-center h-screen overflow-hidden m-0 transition-colors duration-500">
+
+    <div class="text-center p-4 w-full">
+        <!-- شاشة الاختراق الوهمية -->
+        <div id="console" class="text-right text-xl md:text-3xl mb-4 space-y-4 w-[90%] md:w-3/4 mx-auto">
+            <p id="msg1" class="hidden">> جاري الاتصال بالجهاز...</p>
+            <p id="msg2" class="hidden">> جاري سحب الصور والملفات الشخصية...</p>
+            <p id="msg3" class="hidden">> تم الوصول إلى الكاميرا الأمامية...</p>
+            <p id="msg4" class="hidden text-red-500">> اكتملت العملية بنجاح! جاري التشفير...</p>
+        </div>
+
+        <!-- رسالة المقلب -->
+        <div id="joke" class="hidden mt-10 flex flex-col items-center justify-center">
+            <h1 class="text-5xl md:text-8xl font-bold text-red-600 mb-6 animate-bounce">تم تهكيرك يا مطي 😂🫀🦅</h1>
+        </div>
+    </div>
+
+    <script>
+        // تسلسل الحركات الوهمية للاختراق
+        setTimeout(() => document.getElementById('msg1').classList.remove('hidden'), 1000);
+        setTimeout(() => document.getElementById('msg2').classList.remove('hidden'), 3500);
+        setTimeout(() => document.getElementById('msg3').classList.remove('hidden'), 6000);
+        setTimeout(() => document.getElementById('msg4').classList.remove('hidden'), 8000);
+
+        // إخفاء التيرمنال وإظهار الرسالة المضحكة
+        setTimeout(() => {
+            document.getElementById('console').classList.add('hidden');
+            document.getElementById('joke').classList.remove('hidden');
+        }, 10000); // الرسالة تطلع بعد 10 ثواني من الرعب
+    </script>
+</body>
+</html>
